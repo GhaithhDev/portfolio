@@ -84,6 +84,48 @@ function setupMobileNav() {
     links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
 }
 
+function renderClients(clients) {
+    const gallery      = document.getElementById('work-gallery');
+    const testimonials = document.getElementById('testimonials-grid');
+
+    if (clients?.work?.length) {
+        gallery.innerHTML = clients.work.map(item => {
+            const inner = item.image
+                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.caption || 'Work sample')}" loading="lazy">`
+                : `<div class="gallery-placeholder">🖼</div>`;
+            const caption = item.caption
+                ? `<div class="gallery-caption">${escapeHtml(item.caption)}</div>` : '';
+            const content = `${inner}${caption}`;
+            return item.link
+                ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="gallery-item fade-in">${content}</a>`
+                : `<div class="gallery-item fade-in">${content}</div>`;
+        }).join('');
+    } else {
+        gallery.innerHTML = '<p class="no-projects">No work samples added yet.</p>';
+    }
+
+    if (clients?.testimonials?.length) {
+        testimonials.innerHTML = clients.testimonials.map(t => {
+            const avatar = t.avatar
+                ? `<img src="${escapeHtml(t.avatar)}" alt="${escapeHtml(t.name)}" class="testimonial-avatar">`
+                : `<div class="testimonial-avatar-placeholder">${escapeHtml(t.name[0].toUpperCase())}</div>`;
+            return `
+                <div class="testimonial fade-in">
+                    <p class="testimonial-quote">${escapeHtml(t.quote)}</p>
+                    <div class="testimonial-author">
+                        ${avatar}
+                        <div>
+                            <div class="testimonial-name">${escapeHtml(t.name)}</div>
+                            ${t.role ? `<div class="testimonial-role">${escapeHtml(t.role)}</div>` : ''}
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+    } else {
+        testimonials.innerHTML = '<p class="no-projects">No testimonials added yet.</p>';
+    }
+}
+
 async function init() {
     try {
         const res  = await fetch('content.json');
@@ -91,6 +133,7 @@ async function init() {
         renderSection(data.roblox,      'roblox-grid',      'roblox');
         renderSection(data.mobile,      'mobile-grid',      'mobile');
         renderSection(data.electronics, 'electronics-grid', 'electronics');
+        renderClients(data.clients);
     } catch (err) {
         console.error('Could not load content.json:', err);
     }

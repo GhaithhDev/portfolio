@@ -37,5 +37,22 @@
         "schematic": null
       }
     }
-  ]
+  ],
+  "clients": {
+    "work": [
+      {
+        "image": null,
+        "caption": "Discord payment screenshot or project screenshot",
+        "link": null
+      }
+    ],
+    "testimonials": [
+      {
+        "name": "Client Name",
+        "role": "e.g. Game Studio Owner",
+        "avatar": null,
+        "quote": "Replace this with what your client said about working with you."
+      }
+    ]
+  }
 }
