@@ -1,0 +1,38 @@
+{
+  "roblox": [
+    {
+      "title": "Your Roblox Game Title",
+      "description": "Describe your game here — gameplay, mechanics, what makes it unique. Replace this with real details.",
+      "image": null,
+      "tags": ["Lua", "Roblox Studio", "Game Design"],
+      "links": {
+        "game": null,
+        "video": null
+      }
+    }
+  ],
+  "mobile": [
+    {
+      "title": "Your App or Website",
+      "description": "Describe your app or website here — what it does, the tech you used, and who it's for. Replace this.",
+      "image": null,
+      "tags": ["JavaScript", "React Native"],
+      "links": {
+        "live": null,
+        "repo": null
+      }
+    }
+  ],
+  "electronics": [
+    {
+      "title": "Your Arduino Project",
+      "description": "Describe your electronics project here — what it does, the components used, and how it works. Replace this.",
+      "image": null,
+      "tags": ["Arduino", "C++", "Electronics"],
+      "links": {
+        "video": null,
+        "schematic": null
+      }
+    }
+  ]
+}
