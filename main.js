@@ -31,7 +31,7 @@ function buildLinks(links) {
         .join('');
 }
 
-function createCard(project, section) {
+function createCard(project, section, index) {
     const img = project.image
         ? `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.title)}" loading="lazy">`
         : `<div class="card-placeholder">${SECTION_ICONS[section] || '🖼'}</div>`;
@@ -40,18 +40,18 @@ function createCard(project, section) {
         .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
         .join('');
 
-    const links = buildLinks(project.links);
+    const url = `project.html?s=${encodeURIComponent(section)}&i=${index}`;
 
     return `
-        <div class="card fade-in">
+        <a href="${url}" class="card fade-in">
             <div class="card-image">${img}</div>
             <div class="card-body">
                 <h3>${escapeHtml(project.title)}</h3>
                 <p>${escapeHtml(project.description)}</p>
                 ${tags ? `<div class="tags">${tags}</div>` : ''}
-                ${links ? `<div class="card-links">${links}</div>` : ''}
+                <span class="card-view-more">View details →</span>
             </div>
-        </div>`;
+        </a>`;
 }
 
 function renderSection(projects, gridId, section) {
@@ -60,7 +60,7 @@ function renderSection(projects, gridId, section) {
         grid.innerHTML = '<p class="no-projects">No projects added yet.</p>';
         return;
     }
-    grid.innerHTML = projects.map(p => createCard(p, section)).join('');
+    grid.innerHTML = projects.map((p, i) => createCard(p, section, i)).join('');
 }
 
 function setupScrollObserver() {

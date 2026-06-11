@@ -2,7 +2,8 @@
   "roblox": [
     {
       "title": "Your Roblox Game Title",
-      "description": "Describe your game here — gameplay, mechanics, what makes it unique. Replace this with real details.",
+      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
+      "fullDescription": "This is the full description shown on the project detail page. You can write as much as you want here — explain the gameplay, mechanics, your development process, how many players it has, and anything else worth sharing.\n\nYou can use blank lines to separate paragraphs.",
       "image": null,
       "tags": ["Lua", "Roblox Studio", "Game Design"],
       "links": {
@@ -14,7 +15,8 @@
   "mobile": [
     {
       "title": "Your App or Website",
-      "description": "Describe your app or website here — what it does, the tech you used, and who it's for. Replace this.",
+      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
+      "fullDescription": "This is the full description shown on the project detail page. Describe what the app does, the problem it solves, the tech stack, and any notable features.\n\nYou can use blank lines to separate paragraphs.",
       "image": null,
       "tags": ["JavaScript", "React Native"],
       "links": {
@@ -26,7 +28,8 @@
   "electronics": [
     {
       "title": "Your Arduino Project",
-      "description": "Describe your electronics project here — what it does, the components used, and how it works. Replace this.",
+      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
+      "fullDescription": "This is the full description shown on the project detail page. Explain what the project does, the components used, the circuit design, and how it was built.\n\nYou can use blank lines to separate paragraphs.",
       "image": null,
       "tags": ["Arduino", "C++", "Electronics"],
       "links": {
