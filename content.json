@@ -3,8 +3,8 @@
     "url": "https://ghaithhdev.github.io/portfolio/",
     "name": "Ghaith Alabsi",
     "title": "Ghaith Alabsi, full-stack and embedded developer",
-    "description": "Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building an ESP32 water-tank monitor. Open to 2027 internships.",
-    "lead": "I'm a software engineering student who builds full-stack mobile apps with React Native, NestJS and PostgreSQL. I'm now building a water-tank monitor for homes in Jordan, from the ESP32 sensor to the phone.",
+    "description": "Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building a water-tank monitor, with ESP32 firmware planned. Open to 2027 internships.",
+    "lead": "I'm a software engineering student who builds full-stack mobile apps with React Native, NestJS and PostgreSQL. I'm now building a water-tank monitor for homes in Jordan, starting with the phone app. Its backend and ESP32 firmware are planned.",
     "place": "Irbid, Jordan. Open to relocation.",
     "availability": [
       ["Summer 2027", "Internship"],
@@ -26,7 +26,7 @@
       "status": "In progress",
       "statusNote": "Early stage: project setup is done, features are not built yet",
       "summary": "Mains water in Jordan arrives on a schedule, often once or twice a week, and homes live off their tanks in between. This will show how full each tank is and alert you when water arrives.",
-      "built": "So far: the app's TypeScript and Expo setup, automated checks, screen designs and the technical decisions behind it. The API and sensor firmware come next.",
+      "built": "So far: the app's TypeScript and Expo setup, automated checks, screen designs and the technical decisions behind it. The backend and sensor firmware are planned and not written yet.",
       "stack": ["React Native", "Expo", "TypeScript", "NestJS (planned)", "PostgreSQL (planned)", "ESP32, C/C++ (planned)"],
       "visual": { "img": "tank-designs.webp", "w": 1536, "h": 1024, "alt": "Design mockups of the water tank app: home screen with a tank at 72%, notifications, statistics, tank list, settings, onboarding and a low-water alert, in Arabic and English", "caption": "Screen designs, not the finished app" },
       "links": [["App repo", "https://github.com/GhaithhDev/Water-Tank-frontend"], ["Backend repo (README only so far)", "https://github.com/GhaithhDev/Water-Tank-backend"]],
@@ -39,7 +39,7 @@
         ["Draw the chart instead of adding a chart library", "The app needs one chart, a drawn tank and a level ring. `react-native-svg` covers all three, keeps the app smaller than a Skia-based chart kit would, and leaves control over how the axis behaves in right-to-left layouts. The cost is about a hundred lines of path code to maintain and test.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0001-chart-library.md"],
         ["Treat Arabic as a first language of the app", "Arabic has six plural forms, so a simple lookup table would break. I chose i18next, which handles plurals and lets TypeScript check that every key exists. React Native only flips direction after a reload, so the language switch is planned around that.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0002-i18n-library.md"],
         ["Animate on the UI thread", "React Native's built-in animation runs SVG properties through JavaScript and stutters when that thread is busy. Reanimated moves the filling tank and level ring to the UI thread, which matters on mid-range Android phones.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0003-animation-library.md"],
-        ["Keep the level maths in one place", "Only the API will turn a distance into a level and a volume. The app displays what it receives, through a client generated from the API's OpenAPI spec, so the two can't disagree.", null]
+        ["Keep the level maths in one place", "Only the API will turn a distance into a level and a volume. The app will display what it receives, through a client generated from the API's OpenAPI spec, so the two can't disagree.", null]
       ]
     },
     {
@@ -48,14 +48,15 @@
       "status": "Completed",
       "statusNote": "Code only, no hosted demo",
       "summary": "A mobile task board for small teams: accounts, boards you own or share, columns, and cards with priorities.",
-      "built": "The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage.",
-      "stack": ["React Native", "Expo", "NestJS", "TypeORM", "PostgreSQL", "Passport JWT", "bcrypt"],
+      "built": "The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage. There is also a Discord bot, whose code isn't on GitHub yet.",
+      "stack": ["React Native", "Expo", "NestJS", "TypeORM", "PostgreSQL", "Passport JWT", "bcrypt", "Discord bot"],
       "visual": { "img": "kanban-board.webp", "w": 1400, "h": 796, "alt": "A board with To do, Done and In progress columns, cards with priority tags, and two member avatars", "caption": "The app running with sample data" },
       "links": [["App repo", "https://github.com/GhaithhDev/KanbanBoard"], ["API repo", "https://github.com/GhaithhDev/kanbanboard-backend-postgressaving"]],
       "problem": "A shared task board looks simple, but it touches every layer: accounts, data that belongs to one person and is visible to others, and a phone interface that stays in step with the server.",
       "work": {
         "App": ["Sign up, sign in, and separate lists for your boards and boards shared with you", "Create and delete boards, columns and cards; edit a card's title, description, status and priority", "Add a member to a board by username"],
-        "API": ["Modules for auth, boards, columns and cards, each split into controller, service and repository", "Passwords hashed with bcrypt, one-hour bearer tokens through Passport", "Validation on every request body"]
+        "API": ["Modules for auth, boards, columns and cards, each split into controller, service and repository", "Passwords hashed with bcrypt, one-hour bearer tokens through Passport", "Validation on every request body"],
+        "Discord bot": ["Built for the board; its code isn't on GitHub yet"]
       },
       "decisions": [
         ["Start in memory, then move to PostgreSQL", "The first version of the API kept boards in server memory. The second kept the same three concepts (board, column, card), moved them into PostgreSQL behind TypeORM repositories, and added accounts and sharing.", "https://github.com/GhaithhDev/kanbanboard-backend-servercachesaving"],
@@ -163,7 +164,7 @@
   "skills": [
     ["Languages", "TypeScript, JavaScript, C/C++, Luau, SQL"],
     ["Backend and mobile", "Node.js, NestJS, REST APIs, Socket.IO, TypeORM, PostgreSQL, React Native"],
-    ["Embedded", "ESP32, Arduino, ultrasonic sensors, device-to-server HTTP"],
+    ["Embedded", "Arduino; learning ESP32 firmware in C/C++"],
     ["Tools", "Git and GitHub, Rojo, Discord bots"],
     ["Spoken", "Arabic (native), English (C1), Japanese (N5)"]
   ]

@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Ghaith Alabsi, full-stack and embedded developer</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building an ESP32 water-tank monitor. Open to 2027 internships.">
+<meta name="description" content="Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building a water-tank monitor, with ESP32 firmware planned. Open to 2027 internships.">
 <link rel="canonical" href="https://ghaithhdev.github.io/portfolio/">
 <meta property="og:type" content="website"><meta property="og:title" content="Ghaith Alabsi, full-stack and embedded developer">
-<meta property="og:description" content="Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building an ESP32 water-tank monitor. Open to 2027 internships."><meta property="og:url" content="https://ghaithhdev.github.io/portfolio/">
+<meta property="og:description" content="Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building a water-tank monitor, with ESP32 firmware planned. Open to 2027 internships."><meta property="og:url" content="https://ghaithhdev.github.io/portfolio/">
 <meta property="og:image" content="https://ghaithhdev.github.io/portfolio/assets/img/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ghaith Alabsi, full-stack and embedded developer">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <a href="#projects">Projects</a><a href="#games">Games</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav></header><main id="main">
 <section class="hero" id="top"><div class="wrap">
 <div class="intro"><h1>Ghaith Alabsi</h1>
-<p class="lead">I'm a software engineering student who builds full-stack mobile apps with React Native, NestJS and PostgreSQL. I'm now building a water-tank monitor for homes in Jordan, from the ESP32 sensor to the phone.</p>
+<p class="lead">I'm a software engineering student who builds full-stack mobile apps with React Native, NestJS and PostgreSQL. I'm now building a water-tank monitor for homes in Jordan, starting with the phone app. Its backend and ESP32 firmware are planned.</p>
 <ul class="links buttons"><li><a href="mailto:ghaithdevbusiness@gmail.com">Email me</a></li><li><a href="https://github.com/GhaithhDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/ghaith-alabsi-88b9a9287/">LinkedIn</a></li></ul>
 <dl class="when"><div><dt>Internship</dt><dd>Summer 2027</dd></div><div><dt>Internship</dt><dd>Oct 2027 to Feb 2028</dd></div><div><dt>Full-time</dt><dd>From March 2028</dd></div></dl>
 <p class="place">Irbid, Jordan. Open to relocation.</p></div>
@@ -46,22 +46,22 @@
 <div class="readout"><label for="tank">Drag to change the water level</label>
 <input id="tank" type="range" min="0" max="100" value="72" aria-describedby="sim">
 <dl><div><dt>Sensor hears an echo after</dt><dd id="echo">1.92 ms</dd></div><div><dt>Distance to water</dt><dd id="gap">33 cm</dd></div><div><dt>Tank is</dt><dd id="pct">72% full</dd></div></dl>
-<p id="sim">A simulation of the project I'm building, not live data. Assumes 1 m of water depth and sound at 343 m/s.</p></div></div>
+<p id="sim">A simulation of the planned sensor, not live data. Assumes 1 m of water depth and sound at 343 m/s.</p></div></div>
 </div></section>
 <section id="projects"><div class="wrap"><h2>Projects</h2>
 <article class="project">
 <figure class=""><img src="assets/img/tank-designs.webp" width="1536" height="1024" alt="Design mockups of the water tank app: home screen with a tank at 72%, notifications, statistics, tank list, settings, onboarding and a low-water alert, in Arabic and English"><figcaption>Screen designs, not the finished app</figcaption></figure>
 <div><h3><a href="projects/water-tank.html">Water tank monitor</a></h3>
 <p class="status"><b>In progress</b> Early stage: project setup is done, features are not built yet</p>
-<p>Mains water in Jordan arrives on a schedule, often once or twice a week, and homes live off their tanks in between. This will show how full each tank is and alert you when water arrives.</p><p>So far: the app's TypeScript and Expo setup, automated checks, screen designs and the technical decisions behind it. The API and sensor firmware come next.</p>
+<p>Mains water in Jordan arrives on a schedule, often once or twice a week, and homes live off their tanks in between. This will show how full each tank is and alert you when water arrives.</p><p>So far: the app's TypeScript and Expo setup, automated checks, screen designs and the technical decisions behind it. The backend and sensor firmware are planned and not written yet.</p>
 <ul class="stack" aria-label="Technologies"><li>React Native</li><li>Expo</li><li>TypeScript</li><li>NestJS (planned)</li><li>PostgreSQL (planned)</li><li>ESP32, C/C++ (planned)</li></ul>
 <ul class="links"><li><a href="projects/water-tank.html" aria-label="Case study: Water tank monitor">Case study</a></li><li><a href="https://github.com/GhaithhDev/Water-Tank-frontend">App repo</a></li><li><a href="https://github.com/GhaithhDev/Water-Tank-backend">Backend repo (README only so far)</a></li></ul></div></article>
 <article class="project">
 <figure class=""><img src="assets/img/kanban-board.webp" width="1400" height="796" alt="A board with To do, Done and In progress columns, cards with priority tags, and two member avatars" loading="lazy"><figcaption>The app running with sample data</figcaption></figure>
 <div><h3><a href="projects/kanban.html">Kanban board</a></h3>
 <p class="status"><b>Completed</b> Code only, no hosted demo</p>
-<p>A mobile task board for small teams: accounts, boards you own or share, columns, and cards with priorities.</p><p>The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage.</p>
-<ul class="stack" aria-label="Technologies"><li>React Native</li><li>Expo</li><li>NestJS</li><li>TypeORM</li><li>PostgreSQL</li><li>Passport JWT</li><li>bcrypt</li></ul>
+<p>A mobile task board for small teams: accounts, boards you own or share, columns, and cards with priorities.</p><p>The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage. There is also a Discord bot, whose code isn't on GitHub yet.</p>
+<ul class="stack" aria-label="Technologies"><li>React Native</li><li>Expo</li><li>NestJS</li><li>TypeORM</li><li>PostgreSQL</li><li>Passport JWT</li><li>bcrypt</li><li>Discord bot</li></ul>
 <ul class="links"><li><a href="projects/kanban.html" aria-label="Case study: Kanban board">Case study</a></li><li><a href="https://github.com/GhaithhDev/KanbanBoard">App repo</a></li><li><a href="https://github.com/GhaithhDev/kanbanboard-backend-postgressaving">API repo</a></li></ul></div></article>
 <article class="project">
 <figure class=""><svg class="diagram night" viewBox="0 0 640 400" role="img" aria-label="Diagram. A Roblox game server using a secret and a client using a sign-in token both call the NestJS API. The API saves to PostgreSQL, then sends the change to that player's Socket.IO room, which reaches their devices.">
@@ -108,7 +108,7 @@
 <p class="more">More Roblox code: <a href="https://github.com/GhaithhDev/-1-Shrink-Keyboard-Escape-Template-Roblox-game">Shrink Keyboard Escape</a>, <a href="https://github.com/GhaithhDev/Prop-hunt-roblox-game">Prop Hunt</a>, <a href="https://github.com/GhaithhDev/WhoIsReal-robloxgame">Who Is Real</a>, <a href="https://github.com/GhaithhDev/Kill-Zombie-for-Animals-Game">Kill Zombie for Animals</a>, <a href="https://github.com/GhaithhDev/Throw-an-Egg-into-Space-Game">Throw an Egg into Space</a>, <a href="https://github.com/GhaithhDev/Build-Ladder-for-eggs-game">Build Ladder for Eggs</a>, <a href="https://github.com/GhaithhDev/Climb-For-Animals-EggsGame">Climb for Animals</a>, <a href="https://github.com/GhaithhDev/Build-Bridge-for-Animals-Game">Build Bridge for Animals</a>, <a href="https://github.com/GhaithhDev/Break-and-Steal-an-Egg-Game">Break and Steal an Egg</a>.</p></div></section>
 <section id="experience"><div class="wrap"><h2>Experience and education</h2>
 <ol class="jobs"><li><p class="date">2026 to present</p><div><h3>Founder and developer</h3><p class="note">Untitled Studios, remote</p><p>Build and sell Roblox game templates, and run the store and customer support.</p></div></li><li><p class="date">Oct 2025 to Apr 2026</p><div><h3>Lead developer</h3><p class="note">Youtublox, remote</p><p>Led development of game mods and scalable tools for content creators, including content-generation and automation systems.</p></div></li><li><p class="date">2023 to Oct 2025</p><div><h3>Freelance game developer</h3><p class="note">Remote</p><p>Delivered hundreds of systems and features for Roblox clients, with server-authoritative gameplay and client-side prediction. Agreed requirements and milestones with clients directly.</p></div></li><li><p class="date">2023 to Feb 2028 (expected)</p><div><h3>B.Sc. Software Engineering</h3><p class="note">Jordan University of Science and Technology</p><p>Coursework includes operating systems, databases, numerical methods and software project management.</p></div></li></ol>
-<h2>Skills</h2><dl class="skills"><div><dt>Languages</dt><dd>TypeScript, JavaScript, C/C++, Luau, SQL</dd></div><div><dt>Backend and mobile</dt><dd>Node.js, NestJS, REST APIs, Socket.IO, TypeORM, PostgreSQL, React Native</dd></div><div><dt>Embedded</dt><dd>ESP32, Arduino, ultrasonic sensors, device-to-server HTTP</dd></div><div><dt>Tools</dt><dd>Git and GitHub, Rojo, Discord bots</dd></div><div><dt>Spoken</dt><dd>Arabic (native), English (C1), Japanese (N5)</dd></div></dl></div></section>
+<h2>Skills</h2><dl class="skills"><div><dt>Languages</dt><dd>TypeScript, JavaScript, C/C++, Luau, SQL</dd></div><div><dt>Backend and mobile</dt><dd>Node.js, NestJS, REST APIs, Socket.IO, TypeORM, PostgreSQL, React Native</dd></div><div><dt>Embedded</dt><dd>Arduino; learning ESP32 firmware in C/C++</dd></div><div><dt>Tools</dt><dd>Git and GitHub, Rojo, Discord bots</dd></div><div><dt>Spoken</dt><dd>Arabic (native), English (C1), Japanese (N5)</dd></div></dl></div></section>
 </main><footer id="contact"><div class="wrap">
 <h2>Hiring for 2027 or 2028? Write to me.</h2>
 <p class="mail"><a href="mailto:ghaithdevbusiness@gmail.com">ghaithdevbusiness@gmail.com</a></p>

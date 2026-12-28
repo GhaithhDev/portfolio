@@ -29,7 +29,7 @@ export const tankScene = `<div class="scene">
 <div class="readout"><label for="tank">Drag to change the water level</label>
 <input id="tank" type="range" min="0" max="100" value="72" aria-describedby="sim">
 <dl><div><dt>Sensor hears an echo after</dt><dd id="echo">1.92 ms</dd></div><div><dt>Distance to water</dt><dd id="gap">33 cm</dd></div><div><dt>Tank is</dt><dd id="pct">72% full</dd></div></dl>
-<p id="sim">A simulation of the project I'm building, not live data. Assumes 1 m of water depth and sound at 343 m/s.</p></div></div>`;
+<p id="sim">A simulation of the planned sensor, not live data. Assumes 1 m of water depth and sound at 343 m/s.</p></div></div>`;
 
 // Same three gates on a straight lane and on a curved road.
 const arc = (r, a) => [560 - r * Math.sin(a), 330 - r * Math.cos(a)].map(n => n.toFixed(1));
