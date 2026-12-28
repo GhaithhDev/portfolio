@@ -17,7 +17,7 @@
     "youtube": "https://www.youtube.com/@VoranoxDev",
     "discord": "https://discord.com/users/1378465586232688642",
     "store": "https://builtbybit.com/creators/untitled-studios.727800/",
-    "cv": null
+    "cv": "assets/ghaith-alabsi-cv.pdf"
   },
   "projects": [
     {
@@ -48,7 +48,7 @@
       "status": "Completed",
       "statusNote": "Code only, no hosted demo",
       "summary": "A mobile task board for small teams: accounts, boards you own or share, columns, and cards with priorities.",
-      "built": "The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage. There is also a Discord bot, whose code isn't on GitHub yet.",
+      "built": "The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage. A Discord bot adds tasks and assigns external workers to them; its code isn't on GitHub yet.",
       "stack": ["React Native", "Expo", "NestJS", "TypeORM", "PostgreSQL", "Passport JWT", "bcrypt", "Discord bot"],
       "visual": { "img": "kanban-board.webp", "w": 1400, "h": 796, "alt": "A board with To do, Done and In progress columns, cards with priority tags, and two member avatars", "caption": "The app running with sample data" },
       "links": [["App repo", "https://github.com/GhaithhDev/KanbanBoard"], ["API repo", "https://github.com/GhaithhDev/kanbanboard-backend-postgressaving"]],
@@ -56,7 +56,7 @@
       "work": {
         "App": ["Sign up, sign in, and separate lists for your boards and boards shared with you", "Create and delete boards, columns and cards; edit a card's title, description, status and priority", "Add a member to a board by username"],
         "API": ["Modules for auth, boards, columns and cards, each split into controller, service and repository", "Passwords hashed with bcrypt, one-hour bearer tokens through Passport", "Validation on every request body"],
-        "Discord bot": ["Built for the board; its code isn't on GitHub yet"]
+        "Discord bot": ["Add a task with an external worker's name already set", "Set the external worker on an existing task", "Its code isn't on GitHub yet"]
       },
       "decisions": [
         ["Start in memory, then move to PostgreSQL", "The first version of the API kept boards in server memory. The second kept the same three concepts (board, column, card), moved them into PostgreSQL behind TypeORM repositories, and added accounts and sharing.", "https://github.com/GhaithhDev/kanbanboard-backend-servercachesaving"],
@@ -97,7 +97,7 @@
       "summary": "Fling a tiny knight from a catapult through a castle, upgrade, and fling him further. Roads fork, bend and climb along the way.",
       "built": "The game in Unreal Engine 5.9 C++, from flight and camera to save data, map and interface.",
       "stack": ["C++", "Unreal Engine 5.9", "Python", "Blender scripting"],
-      "visual": { "svg": "lane", "caption": "Diagram of the road system, not gameplay" },
+      "visual": { "img": "knight-flight.webp", "w": 1600, "h": 900, "alt": "Gameplay: the knight flies face down over a stone road toward a castle gate, collecting coins, with a 3 hits combo, a minimap and a 200 m sign", "caption": "Gameplay, 187 m into a run" },
       "links": [["Code", "https://github.com/GhaithhDev/Knight-Fling-Game"]],
       "problem": "The first versions flew in a straight line. Adding roads that bend and climb could have meant rewriting flight, steering, camera and landing for every shape of road.",
       "work": {
@@ -108,6 +108,11 @@
         ["Find the lane by homing in", "To turn a world position back into a distance along the road, the route starts from where the knight was a moment ago and corrects four times. That is cheap enough for anything that moves, and a full search is kept for the rare cases that need it.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Road/FlingRoute.cpp"],
         ["New obstacles are data", "Each obstacle is a row in project settings: its model, how it changes speed, what it pays and how it reacts. A new one needs no new class.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Settings/FlingObstacleSettings.h"],
         ["Keep springs stable on slow frames", "Squash and stretch run on a damped spring, stepped in slices of 1/120 s so one long frame can't make it explode.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Feel/FlingSpring.h"]
+      ],
+      "gallery": [
+        { "img": "knight-launch.webp", "w": 1600, "h": 900, "alt": "Gameplay: the knight sits in the catapult basket, aiming at the castle gate", "caption": "Aiming the catapult" },
+        { "img": "knight-map.webp", "w": 1600, "h": 900, "alt": "Parchment map with the road from Start past The Courtyard, clouds over unexplored areas, and labels for Watchtower Hill and The Dragon's Tower", "caption": "The map. Clouds cover what the player hasn't reached" },
+        { "svg": "lane", "caption": "How the road system works: one position, straight in code and curved on screen" }
       ]
     },
     {
