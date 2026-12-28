@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Spider Arm to Steal Eggs by Ghaith Alabsi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A Roblox game where players grow up to eight procedural arms that walk, climb and punch.">
+<link rel="canonical" href="https://ghaithhdev.github.io/portfolio/projects/spider-arms.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Spider Arm to Steal Eggs by Ghaith Alabsi">
+<meta property="og:description" content="A Roblox game where players grow up to eight procedural arms that walk, climb and punch."><meta property="og:url" content="https://ghaithhdev.github.io/portfolio/projects/spider-arms.html">
+<meta property="og:image" content="https://ghaithhdev.github.io/portfolio/assets/img/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ghaith Alabsi, full-stack and embedded developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1552c8">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><nav aria-label="Main"><a class="me" href="../index.html">Ghaith Alabsi</a>
+<a href="../index.html#projects">Projects</a><a href="../index.html#games">Games</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a></nav></header><main id="main"><article class="study"><div class="head"><div class="wrap"><h1>Spider Arm to Steal Eggs</h1><p class="lead">A Roblox game where players grow up to eight procedural arms that walk, climb and punch.</p><p class="status"><b>In development</b> Roblox game</p>
+<ul class="links buttons"><li><a href="https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game">Code</a></li></ul></div></div>
+<div class="wrap"><figure class=""><img src="../assets/img/arms-walk.webp" width="1339" height="653" alt="In-game screenshot of a Roblox character walking on two long purple mechanical arms"><figcaption>In-game screenshot</figcaption></figure>
+<div class="cols"><section><h2>The problem</h2><p>Eight arms have to grip real surfaces, take turns and never tangle, for every player on screen, on phones as well as PCs.</p></section><section><h2>Built with</h2><ul class="stack" aria-label="Technologies"><li>Luau</li><li>Roblox</li><li>Rojo</li><li>Procedural animation</li></ul></section></div>
+<section><h2>What I built</h2><div class="cols"><div><ul><li>Two to eight arms that plant, step, dangle and punch</li><li>Climbing on any visible solid surface, in four directions, with the arms carrying the body</li><li>A training station that raises strength and unlocks more arms</li></ul></div></div></section>
+<div class="gallery"><figure class=""><video controls muted playsinline preload="none" poster="../assets/img/arms-eight.webp" width="960" height="462" aria-label="Clip of the arms punching targets at the training station"><source src="../assets/img/arms-punch.mp4" type="video/mp4"></video><figcaption>Training station, 6 seconds, no sound</figcaption></figure></div>
+<section><h2>Decisions</h2><div class="decisions"><div><h3>A curve instead of inverse kinematics</h3><div><p>Long IK chains can flip or collapse. Each arm is a cubic Bezier from shoulder to claw, with segments spaced evenly along its measured length. It is always smooth, and it stretches when the claw is far away.</p><p><a href="https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/src/client/SpiderArms/SpiderArmCurve.luau">See it in the repo</a></p></div></div><div><h3>Planted claws stay planted</h3><div><p>A claw holds its spot in the world while the body moves past. It steps only when it falls too far behind, and only while the other group of claws is down, unless it is overstretched. The ones furthest behind go first.</p><p><a href="https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/src/client/SpiderArms/SpiderArmGait.luau">See it in the repo</a></p></div></div><div><h3>The server owns the rules, clients own the looks</h3><div><p>The server tracks how many arms a player has and what they can steal. Each client draws the arms itself, so the server spends nothing on placing claws.</p><p><a href="https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/docs/SpiderArms.md">See it in the repo</a></p></div></div></div></section>
+<p class="next">Next project: <a href="water-tank.html">Water tank monitor</a></p></div></article></main><footer id="contact"><div class="wrap">
+<h2>Hiring for 2027 or 2028? Write to me.</h2>
+<p class="mail"><a href="mailto:ghaithdevbusiness@gmail.com">ghaithdevbusiness@gmail.com</a></p>
+<ul class="links"><li><a href="https://github.com/GhaithhDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/ghaith-alabsi-88b9a9287/">LinkedIn</a></li><li><a href="https://www.youtube.com/@VoranoxDev">YouTube</a></li><li><a href="https://discord.com/users/1378465586232688642">Discord</a></li><li><a href="https://builtbybit.com/creators/untitled-studios.727800/">BuiltByBit store</a></li></ul>
+<p>Irbid, Jordan. Open to relocation.</p></div></footer>
+
+</body></html>

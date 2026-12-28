@@ -1,58 +1,170 @@
 {
-  "roblox": [
-    {
-      "title": "Your Roblox Game Title",
-      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
-      "fullDescription": "This is the full description shown on the project detail page. You can write as much as you want here — explain the gameplay, mechanics, your development process, how many players it has, and anything else worth sharing.\n\nYou can use blank lines to separate paragraphs.",
-      "image": null,
-      "tags": ["Lua", "Roblox Studio", "Game Design"],
-      "links": {
-        "game": null,
-        "video": null
-      }
-    }
-  ],
-  "mobile": [
-    {
-      "title": "Your App or Website",
-      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
-      "fullDescription": "This is the full description shown on the project detail page. Describe what the app does, the problem it solves, the tech stack, and any notable features.\n\nYou can use blank lines to separate paragraphs.",
-      "image": null,
-      "tags": ["JavaScript", "React Native"],
-      "links": {
-        "live": null,
-        "repo": null
-      }
-    }
-  ],
-  "electronics": [
-    {
-      "title": "Your Arduino Project",
-      "description": "Short description shown on the card. Keep it to 1-2 sentences.",
-      "fullDescription": "This is the full description shown on the project detail page. Explain what the project does, the components used, the circuit design, and how it was built.\n\nYou can use blank lines to separate paragraphs.",
-      "image": null,
-      "tags": ["Arduino", "C++", "Electronics"],
-      "links": {
-        "video": null,
-        "schematic": null
-      }
-    }
-  ],
-  "clients": {
-    "work": [
-      {
-        "image": null,
-        "caption": "Discord payment screenshot or project screenshot",
-        "link": null
-      }
+  "site": {
+    "url": "https://ghaithhdev.github.io/portfolio/",
+    "name": "Ghaith Alabsi",
+    "title": "Ghaith Alabsi, full-stack and embedded developer",
+    "description": "Software engineering student in Irbid, Jordan. Builds full-stack mobile apps with React Native, NestJS and PostgreSQL, and is now building an ESP32 water-tank monitor. Open to 2027 internships.",
+    "lead": "I'm a software engineering student who builds full-stack mobile apps with React Native, NestJS and PostgreSQL. I'm now building a water-tank monitor for homes in Jordan, from the ESP32 sensor to the phone.",
+    "place": "Irbid, Jordan. Open to relocation.",
+    "availability": [
+      ["Summer 2027", "Internship"],
+      ["Oct 2027 to Feb 2028", "Internship"],
+      ["From March 2028", "Full-time"]
     ],
-    "testimonials": [
-      {
-        "name": "Client Name",
-        "role": "e.g. Game Studio Owner",
-        "avatar": null,
-        "quote": "Replace this with what your client said about working with you."
-      }
-    ]
-  }
+    "email": "ghaithdevbusiness@gmail.com",
+    "github": "https://github.com/GhaithhDev",
+    "linkedin": "https://www.linkedin.com/in/ghaith-alabsi-88b9a9287/",
+    "youtube": "https://www.youtube.com/@VoranoxDev",
+    "discord": "https://discord.com/users/1378465586232688642",
+    "store": "https://builtbybit.com/creators/untitled-studios.727800/",
+    "cv": null
+  },
+  "projects": [
+    {
+      "slug": "water-tank",
+      "title": "Water tank monitor",
+      "status": "In progress",
+      "statusNote": "Early stage: project setup is done, features are not built yet",
+      "summary": "Mains water in Jordan arrives on a schedule, often once or twice a week, and homes live off their tanks in between. This will show how full each tank is and alert you when water arrives.",
+      "built": "So far: the app's TypeScript and Expo setup, automated checks, screen designs and the technical decisions behind it. The API and sensor firmware come next.",
+      "stack": ["React Native", "Expo", "TypeScript", "NestJS (planned)", "PostgreSQL (planned)", "ESP32, C/C++ (planned)"],
+      "visual": { "img": "tank-designs.webp", "w": 1536, "h": 1024, "alt": "Design mockups of the water tank app: home screen with a tank at 72%, notifications, statistics, tank list, settings, onboarding and a low-water alert, in Arabic and English", "caption": "Screen designs, not the finished app" },
+      "links": [["App repo", "https://github.com/GhaithhDev/Water-Tank-frontend"], ["Backend repo (README only so far)", "https://github.com/GhaithhDev/Water-Tank-backend"]],
+      "problem": "Families store water in rooftop and ground tanks, and checking the level means going to look. A sensor on top of the tank can measure the distance to the water, and the phone can say how many litres are left and when more arrives.",
+      "work": {
+        "Done": ["Expo SDK 58 app in strict TypeScript", "Lint, type check and tests on every pull request, in GitHub Actions", "Four written architecture decisions", "Screen designs and a milestone roadmap"],
+        "Planned": ["Main screens in Arabic and English, with full right-to-left layout", "NestJS and PostgreSQL API on Oracle Cloud", "ESP32 firmware in C/C++ that reads an ultrasonic sensor and posts batches over HTTP", "Push alerts when water arrives or runs low"]
+      },
+      "decisions": [
+        ["Draw the chart instead of adding a chart library", "The app needs one chart, a drawn tank and a level ring. `react-native-svg` covers all three, keeps the app smaller than a Skia-based chart kit would, and leaves control over how the axis behaves in right-to-left layouts. The cost is about a hundred lines of path code to maintain and test.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0001-chart-library.md"],
+        ["Treat Arabic as a first language of the app", "Arabic has six plural forms, so a simple lookup table would break. I chose i18next, which handles plurals and lets TypeScript check that every key exists. React Native only flips direction after a reload, so the language switch is planned around that.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0002-i18n-library.md"],
+        ["Animate on the UI thread", "React Native's built-in animation runs SVG properties through JavaScript and stutters when that thread is busy. Reanimated moves the filling tank and level ring to the UI thread, which matters on mid-range Android phones.", "https://github.com/GhaithhDev/Water-Tank-frontend/blob/main/docs/adr/0003-animation-library.md"],
+        ["Keep the level maths in one place", "Only the API will turn a distance into a level and a volume. The app displays what it receives, through a client generated from the API's OpenAPI spec, so the two can't disagree.", null]
+      ]
+    },
+    {
+      "slug": "kanban",
+      "title": "Kanban board",
+      "status": "Completed",
+      "statusNote": "Code only, no hosted demo",
+      "summary": "A mobile task board for small teams: accounts, boards you own or share, columns, and cards with priorities.",
+      "built": "The React Native app and the NestJS API behind it, with JWT sign-in and PostgreSQL storage.",
+      "stack": ["React Native", "Expo", "NestJS", "TypeORM", "PostgreSQL", "Passport JWT", "bcrypt"],
+      "visual": { "img": "kanban-board.webp", "w": 1400, "h": 796, "alt": "A board with To do, Done and In progress columns, cards with priority tags, and two member avatars", "caption": "The app running with sample data" },
+      "links": [["App repo", "https://github.com/GhaithhDev/KanbanBoard"], ["API repo", "https://github.com/GhaithhDev/kanbanboard-backend-postgressaving"]],
+      "problem": "A shared task board looks simple, but it touches every layer: accounts, data that belongs to one person and is visible to others, and a phone interface that stays in step with the server.",
+      "work": {
+        "App": ["Sign up, sign in, and separate lists for your boards and boards shared with you", "Create and delete boards, columns and cards; edit a card's title, description, status and priority", "Add a member to a board by username"],
+        "API": ["Modules for auth, boards, columns and cards, each split into controller, service and repository", "Passwords hashed with bcrypt, one-hour bearer tokens through Passport", "Validation on every request body"]
+      },
+      "decisions": [
+        ["Start in memory, then move to PostgreSQL", "The first version of the API kept boards in server memory. The second kept the same three concepts (board, column, card), moved them into PostgreSQL behind TypeORM repositories, and added accounts and sharing.", "https://github.com/GhaithhDev/kanbanboard-backend-servercachesaving"],
+        ["Let the database decide if a username is taken", "Checking first and inserting second leaves a gap where two sign-ups can both pass. The username column is unique, and the repository turns PostgreSQL error 23505 into a clear 409 response.", "https://github.com/GhaithhDev/kanbanboard-backend-postgressaving/blob/main/src/auth/users.repository.ts"],
+        ["Reject fields nobody asked for", "A global validation pipe checks each body against its DTO and refuses requests with unknown properties, so a client can't slip extra columns into a save.", "https://github.com/GhaithhDev/kanbanboard-backend-postgressaving/blob/main/src/main.ts"],
+        ["One hook for every request", "All calls in the app go through `useApiRequest`, which adds the token, shows and clears the loading state, and throws API errors in one shape. Screens never call `fetch` themselves.", "https://github.com/GhaithhDev/KanbanBoard/blob/main/domain/hooks/apiRequestHook.ts"]
+      ],
+      "gallery": [
+        { "img": "kanban-home.webp", "w": 720, "h": 1477, "alt": "My Boards screen listing two owned boards and one shared board", "caption": "Owned and shared boards" },
+        { "img": "kanban-details.webp", "w": 1400, "h": 796, "alt": "Task details panel open over the board, with title, description, status and priority", "caption": "Editing a card. Changing its status moves it to another column" }
+      ]
+    },
+    {
+      "slug": "devquest",
+      "title": "DevQuest backend",
+      "status": "Backend demo",
+      "statusNote": "API only, no hosted demo",
+      "summary": "One list, edited from inside a Roblox game or from a signed-in client, with changes pushed live to the player's connected devices.",
+      "built": "A NestJS API with Roblox sign-in, PostgreSQL storage and a Socket.IO gateway.",
+      "stack": ["NestJS", "Socket.IO", "OAuth 2.0", "JWT", "TypeORM", "PostgreSQL"],
+      "visual": { "svg": "rooms", "caption": "How a change travels" },
+      "links": [["Code", "https://github.com/GhaithhDev/DevQuest-Backend"]],
+      "problem": "A Roblox game server and a person on another device both need to change the same data, but they prove who they are in different ways. The server holds a secret; the person signs in with their Roblox account.",
+      "work": {
+        "Built": ["Roblox OAuth code exchange, then the API's own JWT", "List endpoints: read, add, remove", "A Socket.IO gateway that verifies the token on connect", "PostgreSQL storage through TypeORM"]
+      },
+      "decisions": [
+        ["One guard for two kinds of caller", "`UnifiedAuthGuard` accepts either a game-server secret with a player ID, or a normal bearer token. Both end up as the same user object, so the controllers don't know or care who called.", "https://github.com/GhaithhDev/DevQuest-Backend/blob/main/src/auth/unified-auth.guard.ts"],
+        ["A private room for each player", "On connect, the gateway verifies the JWT and joins the socket to a room named after the player's ID. A missing or invalid token is disconnected. Updates go to that room only, so nobody receives another player's list.", "https://github.com/GhaithhDev/DevQuest-Backend/blob/main/src/list/list.gateway.ts"],
+        ["Save first, then announce", "The service waits for the database write before it emits an event. A device never shows an item that failed to save.", "https://github.com/GhaithhDev/DevQuest-Backend/blob/main/src/list/list.service.ts"]
+      ]
+    },
+    {
+      "slug": "knight-fling",
+      "title": "Knight Fling",
+      "status": "In development",
+      "statusNote": "Five playable builds so far, aimed at Steam",
+      "summary": "Fling a tiny knight from a catapult through a castle, upgrade, and fling him further. Roads fork, bend and climb along the way.",
+      "built": "The game in Unreal Engine 5.9 C++, from flight and camera to save data, map and interface.",
+      "stack": ["C++", "Unreal Engine 5.9", "Python", "Blender scripting"],
+      "visual": { "svg": "lane", "caption": "Diagram of the road system, not gameplay" },
+      "links": [["Code", "https://github.com/GhaithhDev/Knight-Fling-Game"]],
+      "problem": "The first versions flew in a straight line. Adding roads that bend and climb could have meant rewriting flight, steering, camera and landing for every shape of road.",
+      "work": {
+        "Built": ["Launch, flight with steering, dash and slam, landing, results and upgrade shop", "Side roads that unlock when you reach them, plus a map screen and minimap drawn from the level itself", "A combo system, saved progress and a feel system for hit-stop, shake and slow motion", "Python scripts that build the models in Blender and import them into Unreal"]
+      },
+      "decisions": [
+        ["Fly in lane space, convert at the edges", "Flight code only knows distance along the road, sideways offset and height. `FFlingRoute` converts that to world space and back, so the same code handles a straight, a bend or a slope.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Road/FlingRoute.h"],
+        ["Find the lane by homing in", "To turn a world position back into a distance along the road, the route starts from where the knight was a moment ago and corrects four times. That is cheap enough for anything that moves, and a full search is kept for the rare cases that need it.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Road/FlingRoute.cpp"],
+        ["New obstacles are data", "Each obstacle is a row in project settings: its model, how it changes speed, what it pays and how it reacts. A new one needs no new class.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Settings/FlingObstacleSettings.h"],
+        ["Keep springs stable on slow frames", "Squash and stretch run on a damped spring, stepped in slices of 1/120 s so one long frame can't make it explode.", "https://github.com/GhaithhDev/Knight-Fling-Game/blob/main/Source/KnightFling/Feel/FlingSpring.h"]
+      ]
+    },
+    {
+      "slug": "spider-arms",
+      "title": "Spider Arm to Steal Eggs",
+      "status": "In development",
+      "statusNote": "Roblox game",
+      "summary": "A Roblox game where players grow up to eight procedural arms that walk, climb and punch.",
+      "built": "The arm system: curves, stepping, climbing and training, all animated in code.",
+      "stack": ["Luau", "Roblox", "Rojo", "Procedural animation"],
+      "visual": { "img": "arms-walk.webp", "w": 1339, "h": 653, "alt": "In-game screenshot of a Roblox character walking on two long purple mechanical arms", "caption": "In-game screenshot" },
+      "links": [["Code", "https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game"]],
+      "problem": "Eight arms have to grip real surfaces, take turns and never tangle, for every player on screen, on phones as well as PCs.",
+      "work": {
+        "Built": ["Two to eight arms that plant, step, dangle and punch", "Climbing on any visible solid surface, in four directions, with the arms carrying the body", "A training station that raises strength and unlocks more arms"]
+      },
+      "decisions": [
+        ["A curve instead of inverse kinematics", "Long IK chains can flip or collapse. Each arm is a cubic Bezier from shoulder to claw, with segments spaced evenly along its measured length. It is always smooth, and it stretches when the claw is far away.", "https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/src/client/SpiderArms/SpiderArmCurve.luau"],
+        ["Planted claws stay planted", "A claw holds its spot in the world while the body moves past. It steps only when it falls too far behind, and only while the other group of claws is down, unless it is overstretched. The ones furthest behind go first.", "https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/src/client/SpiderArms/SpiderArmGait.luau"],
+        ["The server owns the rules, clients own the looks", "The server tracks how many arms a player has and what they can steal. Each client draws the arms itself, so the server spends nothing on placing claws.", "https://github.com/GhaithhDev/Spider-Arm-for-Eggs-Game/blob/main/docs/SpiderArms.md"]
+      ],
+      "gallery": [
+        { "video": "arms-punch.mp4", "poster": "arms-eight.webp", "w": 960, "h": 462, "alt": "Clip of the arms punching targets at the training station", "caption": "Training station, 6 seconds, no sound" }
+      ]
+    }
+  ],
+  "store": {
+    "text": "I run Untitled Studios, where I build and sell Roblox game templates on BuiltByBit.",
+    "numbers": [["698", "copies sold"], ["1,178", "downloads"], ["16", "resources"]],
+    "asOf": "Store totals as of early December 2026"
+  },
+  "games": [
+    { "title": "Keyboard Escape", "note": "The store's flagship template", "text": "A course made of giant keyboard keys. The code measures any surface and fits a grid of keycaps to it, at any size or angle. Key presses are checked 20 times a second instead of every frame, against keycaps only.", "url": "https://github.com/GhaithhDev/Double-Jump-Keyboard-Escape-Roblox-Game-Template" },
+    { "title": "Serve or Die", "note": "Restaurant defence with zombies", "text": "Zombies, waiters and engineers share one movement module. It walks straight when the way is clear and caps path calculations at about eight per frame, so a horde doesn't flood the server.", "url": "https://github.com/GhaithhDev/ServeOrDie-Game" },
+    { "title": "Snipe for Animals", "note": "Hunting and collecting", "text": "The client plays the shot, but the server decides it: it checks position and range, rolls the reward and saves it before the reveal, so leaving early can't lose it.", "url": "https://github.com/GhaithhDev/Snipe-for-Animals-Game" }
+  ],
+  "moreGames": [
+    ["Shrink Keyboard Escape", "-1-Shrink-Keyboard-Escape-Template-Roblox-game"],
+    ["Prop Hunt", "Prop-hunt-roblox-game"],
+    ["Who Is Real", "WhoIsReal-robloxgame"],
+    ["Kill Zombie for Animals", "Kill-Zombie-for-Animals-Game"],
+    ["Throw an Egg into Space", "Throw-an-Egg-into-Space-Game"],
+    ["Build Ladder for Eggs", "Build-Ladder-for-eggs-game"],
+    ["Climb for Animals", "Climb-For-Animals-EggsGame"],
+    ["Build Bridge for Animals", "Build-Bridge-for-Animals-Game"],
+    ["Break and Steal an Egg", "Break-and-Steal-an-Egg-Game"]
+  ],
+  "experience": [
+    { "when": "2026 to present", "role": "Founder and developer", "org": "Untitled Studios, remote", "text": "Build and sell Roblox game templates, and run the store and customer support." },
+    { "when": "Oct 2025 to Apr 2026", "role": "Lead developer", "org": "Youtublox, remote", "text": "Led development of game mods and scalable tools for content creators, including content-generation and automation systems." },
+    { "when": "2023 to Oct 2025", "role": "Freelance game developer", "org": "Remote", "text": "Delivered hundreds of systems and features for Roblox clients, with server-authoritative gameplay and client-side prediction. Agreed requirements and milestones with clients directly." }
+  ],
+  "education": { "when": "2023 to Feb 2028 (expected)", "role": "B.Sc. Software Engineering", "org": "Jordan University of Science and Technology", "text": "Coursework includes operating systems, databases, numerical methods and software project management." },
+  "skills": [
+    ["Languages", "TypeScript, JavaScript, C/C++, Luau, SQL"],
+    ["Backend and mobile", "Node.js, NestJS, REST APIs, Socket.IO, TypeORM, PostgreSQL, React Native"],
+    ["Embedded", "ESP32, Arduino, ultrasonic sensors, device-to-server HTTP"],
+    ["Tools", "Git and GitHub, Rojo, Discord bots"],
+    ["Spoken", "Arabic (native), English (C1), Japanese (N5)"]
+  ]
 }
